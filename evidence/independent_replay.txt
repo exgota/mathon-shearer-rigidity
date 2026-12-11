@@ -1,0 +1,13 @@
+projective_maps.bin f7ca499284c5b8a36a226ec217ca2a067597c29420cb508a0626b778bfbf8001
+extensions.bin 8da6e0cf8f87cfd13733f8136ebb912e146e162cbd0ffc79511a8587394368f0
+projective covariance pair checks {-1: 87567, 1: 92718}
+omission samples 8783 least certificate maps 26 64-map control rejected reduced case count 40946790852 PASS
+transferred wrong-sign witnesses 3906 opposite-sign mutation controls 3906 PASS
+double 204 degrees 101, neighborhood overlap histogram {0: 102, 50: 20604} PASS
+root pools (24, 12) (25, 13) mixed edges 2364
+no red-four/blue-five-free 22 set across 183381204 root split pairs PASS
+no red-four/blue-five-free 21 set across 1244909037 root split pairs PASS
+coherent four extension profiles over normalized fourth points [((10, 14), 6), ((10, 16), 6), ((10, 18), 6), ((12, 24), 6)]
+coherent counts {4: 1030200, 5: 2163420, 6: 1236240} exact residual variance 25755/8 PASS
+up to 22 conditional edits exact parameter minimum margin 432 PASS
+all independent checks passed in 10.139 seconds

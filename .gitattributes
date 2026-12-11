@@ -1,0 +1,4 @@
+# Preserve the exact bytes covered by the two SHA-256 manifests.
+* -text
+*.pdf binary
+*.bin binary

@@ -1,0 +1,81 @@
+anchor_101_6.cnf: OK
+anchor_101_6.lrat: OK
+anchor_17_4.cnf: OK
+anchor_17_4.lrat: OK
+anchor_5_3.cnf: OK
+anchor_5_3.lrat: OK
+check_counts.cpp: OK
+check_coverage.cpp: OK
+check_neighborhood.cpp: OK
+enumerate_rigidity.cpp: OK
+extensions.bin: OK
+paley_101.json: OK
+projective_maps.bin: OK
+replay.sh: OK
+rigidity.cnf: OK
+rigidity.lrat: OK
+verify_anchor.py: OK
+verify_coverage.cpp: OK
+verify_geometry.py: OK
+verify_neighborhood.cpp: OK
+verify_rigidity.py: OK
+anchor_5_3 original=10 derived=5 hints=12 empty=True
+CNF SHA256 1b6e5eb78430c097496af203851b2f8c675a86707b4c0bfafd1b96f121a68281
+LRAT SHA256 0355a4e6dad654bb77bc0021b13fc29d9414971eda195fd1300dec1aff4db430
+rejected mutation: illegal clique
+rejected mutation: no conflict
+rejected mutation: missing empty clause
+anchor_17_4 original=136 derived=11 hints=47 empty=True
+CNF SHA256 ffb2bd8ea3fb41e08d2ffc350d5740123cc5bc64a0b587d96672583a5ac53d58
+LRAT SHA256 9e8da5bdfdba6ad16d93b67521ec4c26268e654a5d16124aa1ebb570d8954fe9
+anchor_101_6 original=72720 derived=7409 hints=29618 empty=True
+CNF SHA256 bc79ce4d06139270ed6eb18e5fcb57de95d4c69316f5ec40363ec2ed9cb0097c
+LRAT SHA256 96983e09cc92f18429fef3ad2e1ec0d61f60bac5d1c8ec8857ed15440b61ddd3
+01008c366a52f832cf967c115f8ec1eb708df7b743ddf41ff9f5f4f60480499c rigidity.cnf
+verified premises 8910 including excluded rows 62
+e9715e6b711fa8c473cf5a433b6e6823df8d4c562e1e38a396f3e7a62e52ed9f rigidity.lrat
+verified derivations 14187 unit or conflict checks 151357 empty clause reached
+8da6e0cf8f87cfd13733f8136ebb912e146e162cbd0ffc79511a8587394368f0 extensions.bin
+verified one-point obstructions 3906
+finite color 1 fives 36360 sixes 0
+finite color -1 fives 36360 sixes 0
+946a4f9416ea8a065161c836c4f99ef2ca66f9e088d3c2ed75798d2cddd4c172 paley_101.json
+PASS
+neighborhood lower witness 20 PASS
+C symmetric, C^2 = 101 I
+inversion and scaling identities PASS
+204 doubled neighborhoods are Paley(101), pairwise intersections 0 or 50
+side -1 fives per vertex 1800, per same-color edge 144
+side 1 fives per vertex 1800, per same-color edge 144
+conditional edits through 22, edge minima {20: 55, 21: 64, 22: 73} minimum margin 2160/5 PASS
+forbidden patterns=8848 visited=2852742 canonical=62 single-point obstructions=3906 seconds=0.330242 PASS
+red fours 1800 blue fives 960
+no compatible 21-set, binary decisions 1439729 PASS
+extensions b=10 c=14 count=257550
+extensions b=10 c=16 count=257550
+extensions b=10 c=18 count=257550
+extensions b=12 c=24 count=257550
+k=4 coherent=1030200 double=2060400 pair balance=0
+k=5 coherent=2163420 double=4326840 pair balance=0
+k=6 coherent=1236240 double=2472480 pair balance=0
+control=0 k=4 observed=126250 quartic=-20200 sextic=0
+control=0 k=5 observed=125745 quartic=-151500 sextic=0
+control=0 k=6 observed=36360 quartic=-121200 sextic=48480
+control=0 prediction error=1515
+control=1 k=4 observed=126250 quartic=-20200 sextic=0
+control=1 k=5 observed=125745 quartic=-151500 sextic=0
+control=1 k=6 observed=36360 quartic=-121200 sextic=48480
+control=1 prediction error=1515
+control=2 k=4 observed=128718 quartic=-456 sextic=0
+control=2 k=5 observed=134925 quartic=-4620 sextic=0
+control=2 k=6 observed=38384 quartic=-7536 sextic=-416
+control=2 prediction error=-13
+control=3 k=4 observed=130850 quartic=16600 sextic=0
+control=3 k=5 observed=146061 quartic=173556 sextic=0
+control=3 k=6 observed=47644 quartic=295984 sextic=-7616
+control=3 prediction error=-233
+PASS
+omissions=11 maps=4096 S3=1 sets=40946790852 before_S3=171200862756 unions=3195035028 seconds=107.301 PASS
+Spectral certificates passed.
+target=20 nodes=4674227 found=1 seconds=0.560009 points 1 16 64 56 49 95 5 20 80 17 78 9 36 43 82 25 85 87 45 13
+target=21 nodes=1982263 found=0 seconds=0.237311 points
