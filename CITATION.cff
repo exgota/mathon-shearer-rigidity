@@ -4,13 +4,15 @@ type: software
 title: "Verification package for Large induced Ramsey subgraphs of the Mathon–Shearer graph"
 authors:
   - name: "@exgota"
-version: "0.2.1"
+license: MIT
+version: "0.3.0"
 repository-code: "https://github.com/exgota/mathon-shearer-rigidity"
 preferred-citation:
   type: unpublished
   title: "Large induced Ramsey subgraphs of the Mathon–Shearer graph"
   authors:
     - name: "@exgota"
+  license: CC-BY-4.0
   year: 2026
-  notes: "Preprint 0.2.1, 11 December 2026. Not peer reviewed."
+  notes: "Preprint 0.3.0, 13 December 2026. Not peer reviewed."
   url: "https://github.com/exgota/mathon-shearer-rigidity/blob/main/paper.pdf"

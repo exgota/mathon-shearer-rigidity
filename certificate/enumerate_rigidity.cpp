@@ -79,6 +79,7 @@ int main() {
     for (int i=0;i<35;++i) for (int j=i+1;j<36;++j) for (int k=j+1;k<37;++k)
         for (int l=k+1;l<38;++l) for (int m=l+1;m<39;++m) for (int n=m+1;n<40;++n)
             examine({i,j,k,l,m,n});
+    require(forbidden == 8848, "unexpected number of forbidden patterns");
     int obstructions = 0;
     for (int pivot=39; pivot<=100; ++pivot) {
         Mask row=0;
@@ -105,7 +106,9 @@ int main() {
             ++obstructions;
         }
     }
+    require(obstructions == 3906, "unexpected number of one-point obstructions");
     enumerate(1,1);
+    require(visited == 2852742, "unexpected number of signing prefixes");
     require(rows.empty() && valid==62,"unexpected missing rows");
     std::cout << "forbidden patterns=" << forbidden << " visited=" << visited
               << " canonical=" << valid << " single-point obstructions=" << obstructions

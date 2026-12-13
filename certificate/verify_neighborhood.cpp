@@ -53,8 +53,12 @@ int main() {
     }
     if (labels.back()*22%101 != 1 || 27*27%101 != 22)
         throw std::runtime_error("bad cyclic generator");
-    std::cout << "red fours " << generate(1, 4, 0, 0)
-              << " blue fives " << generate(100, 5, 0, 0) << std::endl;
+    const auto red_fours = generate(1, 4, 0, 0);
+    const auto blue_fives = generate(100, 5, 0, 0);
+    std::cout << "red fours " << red_fours << " blue fives " << blue_fives << std::endl;
+    if (red_fours != 1800 || blue_fives != 960)
+        throw std::runtime_error("unexpected forbidden set counts");
     exclude(0,0,0);
+    if (nodes != 1439729) throw std::runtime_error("unexpected number of branching nodes");
     std::cout << "no compatible 21-set, binary decisions " << nodes << " PASS\n";
 }

@@ -5,10 +5,15 @@ cd "$(dirname "$0")"
 
 if [ "$#" -gt 1 ]; then exit 2; fi
 case "${1:-}" in
-    ""|--forward|--maximum) ;;
-    *) printf '%s\n' 'Usage: /bin/sh verify.sh [--maximum | --forward]' >&2; exit 2 ;;
+    ""|--checksums|--forward|--maximum) ;;
+    *) printf '%s\n' 'Usage: /bin/sh verify.sh [--checksums | --maximum | --forward]' >&2; exit 2 ;;
 esac
 shasum -a 256 -c SHA256SUMS
+if [ "${1:-}" = "--checksums" ]; then
+    (cd certificate && shasum -a 256 -c proof.sha256)
+    printf '%s\n' 'Package and proof checksums passed. No proof computations were run.'
+    exit 0
+fi
 if [ "${1:-}" = "--maximum" ]; then
     cd certificate
     python3 -I verify_rigidity.py

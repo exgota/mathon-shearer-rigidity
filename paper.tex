@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=25mm,vmargin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\definecolor{linkcolor}{HTML}{155857}
+\usepackage[colorlinks,allcolors=linkcolor]{hyperref}
+\hypersetup{
+  pdftitle={Large induced Ramsey subgraphs of the Mathon--Shearer graph},
+  pdfauthor={@exgota},
+  pdfsubject={Rigidity of Paley switchings after up to eleven deletions}
+}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\urlstyle{same}
+\newcommand{\preprintversion}{0.3.0}
+\newcommand{\preprintdate}{13 December 2026}
+\newcommand{\sectionref}[1]{Section~\ref{#1}}
+\newcommand{\signs}{\{\pm1\}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Large induced Ramsey subgraphs of the Mathon--Shearer graph}
+\fancyhead[R]{\small Preprint \preprintversion}
+\fancyfoot[C]{\thepage}
+\raggedbottom
+\setlength{\parindent}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\title{Large induced Ramsey subgraphs\\of the Mathon--Shearer graph\\[5pt]
+  \large Rigidity of Paley switchings after up to eleven deletions}
+\author{@exgota}
+\date{\small Preprint \preprintversion\quad$\cdot$\quad\preprintdate
+  \quad$\cdot$\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every open neighborhood in the 204-vertex Mathon--Shearer graph induces the
+Paley graph of order 101. We prove a converse for large sets. Every set of
+at least 91 vertices containing neither a clique nor an independent set of
+size six lies in a unique open neighborhood. On every restriction of the
+associated conference matrix to $n$ of its 102 points, $91\le n\le 102$,
+exactly $102-n$ switchings up to sign avoid a monochromatic six. Each is
+determined by a missing point. We prove this by classifying signings on
+40 points and checking that every 91-set contains a projective image of
+that configuration. On all 102 points, every switching still contains a
+monochromatic six after any eleven edge changes. If some set of at most
+eleven vertices meets every original monochromatic six, the conclusion
+holds for up to 22 changes.
+\end{abstract}
+
+\section{The question}\label{sec:question}
+
+Color the edges of a graph red and its nonedges blue. Call a set
+\emph{six-free} if no six of its vertices have all fifteen pairs of one
+color. In the Paley graph $P$ on $F=\mathbb F_{101}$, distinct points are
+joined in red exactly when their difference is a square. This six-free
+graph gives Kalbfleisch's bound $R(6,6)\ge102$
+\cite{kalbfleisch,survey}. Improving the bound by one requires a
+six-free coloring on 102 vertices.
+
+The Mathon--Shearer graph $G$ \cite{shearer,mathon} is a Taylor graph on
+204 vertices. Each open red neighborhood induces $P$ \cite{brouwer}.
+Xu, Xie and Radziszowski \cite[construction (15)]{induced} use such an
+induced copy. Must every sufficiently large six-free set in $G$ lie in
+such a neighborhood?
+
+\begin{theorem}\label{thm:subgraphs}
+Every six-free subset of $G$ of size at least 91 lies in exactly one open
+red neighborhood. The largest such sets are the 204 neighborhoods, each
+of size 101. For \mbox{$91\le k\le 101$} the number of labeled six-free
+$k$-subsets of $G$ is $204\binom{101}{k}$.
+\end{theorem}
+
+Thus a six-free set of size 91 determines all ten vertices needed to
+extend it to a largest set. Earlier results give the maximum and all
+204 equality cases (\sectionref{sec:prior}). Theorem~\ref{thm:subgraphs}
+establishes unique extension for every size from 91 through 100.
+
+Mouhib \cite[pp.~1--3]{mouhib} reports uniqueness of the six-free
+switching of $P$, nonexistence on the full 102-point switching class,
+and a missing-point pattern on sampled restrictions of the Paley graph
+of order~17. We prove the rule for \emph{every} restriction of the
+102-point matrix to at least 91 points.
+For instance, on any specified 91 points, precisely eleven of the
+$2^{90}$ switchings work, one for each omitted point.
+Sections~\ref{sec:signings} and~\ref{sec:cover} prove the rule.
+\sectionref{sec:copies} deals with sets containing both copies of a point.
+Sections~\ref{sec:changes} and~\ref{sec:stronger} apply the result to
+edge recoloring.
+
+\newpage
+\section{A signing determined by a missing point}\label{sec:signings}
+
+Put $X=F\cup\{\infty\}$ and let $\chi$ be the quadratic character of $F$,
+with $\chi(0)=0$. Define the conference matrix $C$ on $X$ by
+\[
+ C_{ij}=\chi(i-j)\quad(i,j\in F),\qquad
+ C_{i\infty}=C_{\infty i}=1\quad(i\in F),\qquad C_{\infty\infty}=0.
+\]
+Since $-1$ is a square, $C$ is symmetric. A \emph{signing} $d$ on
+$U\subseteq X$ assigns signs $d_i\in\signs$ to its points. The resulting
+\emph{switching} colors each pair $i,j$ by $d_i C_{ij}d_j$, with $+1$
+red and $-1$ blue. Negating every sign preserves the coloring.
+
+The vertices of $G$ are $(i,s)\in X\times\signs$. For $i\ne j$ the pair
+$(i,s),(j,t)$ has color $sC_{ij}t$. The two copies of a point form a blue
+pair. Swapping the copies at infinity gives the convention of Freitas
+Ramos, Hulak and de Queiroz \cite[Section~6]{regular}. A set choosing at
+most one copy per point is precisely a signing on its projection.
+
+Let $A=\{\infty,0,1,\ldots,38\}$. A projective image of $A$ is its
+image under a fractional linear transformation of $X$.
+
+\begin{theorem}[Rigidity]\label{thm:rigidity}
+Suppose $U\subseteq X$ contains a projective image of $A$.
+A switching on $U$ is six-free if and only if there exist
+$c\in X\setminus U$ and $e\in\signs$ such that $d_i=e C_{ci}$ for
+every $i\in U$. Each six-free signing determines $(c,e)$ uniquely.
+There are $102-|U|$ such signings up to reversal.
+
+Every $U$ with $|U|\ge91$ contains such an image, so the conclusion
+holds for all these sets.
+\end{theorem}
+
+\subsection*{Signed rows and neighborhoods}
+
+For distinct $i,j\in F$, the finite part of the inner product of their
+rows is
+\[
+ \sum_{x\in F\setminus\{j\}}\chi\!\left(\frac{x-i}{x-j}\right)=-1,
+\]
+since the ratio takes every field value except 1 exactly once. The
+coordinate at infinity adds one. Each finite row is orthogonal to the
+infinity row because $\sum_{x\in F}\chi(x)=0$. Every row has squared
+length 101, so $C^2=101I$. On the 100 positions where both are nonzero,
+distinct rows agree 50 times and disagree 50 times. Opposite signs of
+the same row agree nowhere off its zero. Thus two distinct signed rows
+agree on at most 50 nonzero entries. This proves uniqueness for
+$|U|\ge51$. Lemma~\ref{lem:extension} handles smaller sets containing
+a projective image of $A$.
+
+The open red neighborhood of $(c,e)$ is
+\[
+ N(c,e)=\{(i,eC_{ci}):i\in X\setminus\{c\}\}.
+\]
+For $c=\infty$ the point labels identify this neighborhood with $P$.
+For finite $c$, send $i$ to $1/(i-c)$ and $\infty$ to zero. The character
+of the new difference is $C_{ci}C_{ij}C_{cj}$, also for a pair involving
+infinity. This again identifies the neighborhood with $P$.
+
+Starting with $F$, repeatedly select a point and retain only its larger
+neighbors in the target color among the current candidates. This counts
+each clique once, giving $36\,360$ fives and no sixes in each color.
+Thus every signed row is six-free off its zero, proving sufficiency.
+
+\subsection*{Moving the coordinates}
+
+Represent a finite point by $v_i=(i,1)^{\mathsf T}$ and infinity by
+$v_\infty=(1,0)^{\mathsf T}$. Then $C_{ij}=\chi(\det(v_i,v_j))$, including
+the infinity entries since $\chi(-1)=1$. Let an invertible $2\times2$
+matrix $M$ induce the fractional linear map $g$ by
+$Mv_i=\lambda_i v_{g(i)}$. Taking determinants of two columns gives
+\[
+ C_{g(i)g(j)}=\varepsilon s_i s_j C_{ij},\qquad
+ \varepsilon=\chi(\det M),\quad s_i=\chi(\lambda_i).
+\]
+Given a signing $d$ on $g(U)$, put $d'_i=s_i d_{g(i)}$ on $U$. This
+preserves pair colors up to the common factor $\varepsilon$. If
+$d_{g(i)}=e C_{g(c)g(i)}$, then $d'_i=e\varepsilon s_c C_{ci}$. Thus both
+the six-free condition and the signed-row description pass in either direction.
+
+\newpage
+\section{From one configuration to every large set}\label{sec:cover}
+
+The first calculation forces a row on sets containing a copy of $A$.
+The second puts a copy in every 91-set.
+
+\begin{lemma}\label{lem:extension}
+Let $A\subseteq U\subseteq X$. For every six-free signing $d$ on $U$
+there is a unique pair $(c,e)$ with $c\in X\setminus U$ and $e\in\signs$
+such that $d_i=eC_{ci}$ for all $i\in U$. The same holds with $A$
+replaced by any fractional linear image of $A$.
+\end{lemma}
+
+\begin{proof}
+First take $U=A$. Negate all signs if necessary to set $d_\infty=1$.
+On a given six-set, fix a pivot $p$ and try each choice of its sign $d_p$
+and target color $\sigma$. To give every pair through $p$ this color,
+the other signs must be $d_i=\sigma d_p C_{pi}$. Test all fifteen pairs and
+retain the patterns that work and respect the fixed sign at infinity.
+This gives $8\,848$ forbidden patterns on $A$.
+
+In the order $0,1,\ldots,38$, try both signs at each step. Discard a
+branch as soon as it completes a forbidden pattern. Including the root,
+the enumeration visits $2\,852\,742$ prefixes. Exactly 62 signings
+survive. They are the restrictions of the 62 rows indexed by
+$c\in X\setminus A$. The checker verifies that these restrictions are
+distinct. This check is needed because $|A|<51$.
+
+Fix a surviving row $c$ and consider adding $x\in X\setminus A$.
+If $x\ne c$, the wrong sign $-C_{cx}$ gives a monochromatic six
+with five points of $A$. If $x=c$, both signs do. The certificate
+lists five witnessing labels for each of the $62(61+2)=3\,906$
+forbidden choices. Checking all fifteen pairs in each record forces
+the same row on the whole superset and forces $c$ to remain absent.
+Before normalization, $e=d_\infty$ since $C_{c\infty}=1$.
+The change of coordinates
+in \sectionref{sec:signings} proves the assertion for any image of $A$.
+\end{proof}
+
+\paragraph{One witness.}
+Take row 39 and try adding point 40 with negative sign. On
+$2,4,10,22,38$ the row signs are $(+1,-1,-1,+1,+1)$, respectively.
+All ten switched pairs among these five points are red. With the proposed
+negative sign, all five pairs to 40 are red as well. Thus 40 must take
+its positive row sign. This is the second eight-byte record of
+\texttt{extensions.bin}.
+
+\begin{lemma}\label{lem:cover}
+For every $U\subseteq X$ with $|U|=91$ there is a fractional linear map
+$g$ of $X$ such that $g(A)\subseteq U$.
+\end{lemma}
+
+\begin{proof}
+Send three of the eleven omitted points to $\infty,0,1$ in order.
+If the first is finite, send it to infinity by translated inversion.
+Then translate and scale to put the next two at 0 and 1. Denote this
+normalization by $f$. The other eight omissions form an eight-subset
+of $\{2,\ldots,100\}$.
+
+The certificate specifies $4\,096$ maps of the form
+\[
+ h(x)=b+\frac{u}{x-p},\qquad h(p)=\infty,\qquad h(\infty)=b,
+\]
+where $p\in\{39,\ldots,100\}$, $b\in\{2,\ldots,100\}$ and $u\ne0$ in $F$.
+Each map is bijective. The checker verifies directly that each $h(A)$
+avoids $\infty,0,1$. For $x\in\{2,\ldots,100\}$ let $L_x$ list the
+indices of maps for which $x\notin h(A)$.
+
+For every increasing eight-tuple, intersect the corresponding eight
+lists. A surviving index gives a copy of $A$ avoiding all eleven
+omissions. The forward enumeration verifies nonemptiness for all
+$\binom{99}{8}=171\,200\,862\,756$ tuples.
+\sectionref{sec:replay} describes a shorter replay by inverse images.
+For a surviving $h$ we have $h(A)\subseteq f(U)$, so $g=f^{-1}\circ h$
+has the required property.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+If $U$ contains a projective image of $A$, Lemma~\ref{lem:extension}
+gives necessity and uniqueness on all of $U$. By \sectionref{sec:signings}
+each missing point supplies one signing up to reversal. If $|U|\ge91$,
+apply Lemma~\ref{lem:cover} to any 91 points of $U$ to obtain such an image.
+\end{proof}
+
+\newpage
+\section{Excluding two copies of a point}\label{sec:copies}
+
+A signing chooses at most one vertex over each point. To handle sets
+taking both copies, we need a bound inside a neighborhood of $P$.
+
+\begin{lemma}\label{lem:local}
+Let $H$ be the subgraph of $P$ induced by the 50 nonzero squares.
+The maximum size of a subset of $H$ containing neither a red four
+nor a blue five is 20. Every subset of $P$ with no monochromatic
+five has at most 41 vertices.
+\end{lemma}
+
+\begin{proof}
+A witness of size 20, listed by its field labels, is
+\[
+ 1,5,9,13,16,17,20,25,36,43,45,49,56,64,78,80,82,85,87,95.
+\]
+For the upper bound, order the squares as the powers of 22 modulo 101.
+The checker verifies that $22=27^2$ in $F$ and that 22 has multiplicative
+order 50. Multiplication by a square preserves both colors, so cyclic
+shifts preserve validity.
+
+Suppose a valid 21-set exists. For its membership bits $b_i$, put
+$w_i=50b_i-21$. The weights sum to zero. Rotate the word to start
+immediately after a minimum partial sum. Every new partial sum is
+nonnegative, including those that wrap through the end of the original
+word. If $n_j$ points are selected in the first $j$ positions, then
+\[
+ 50n_j\ge 21j\qquad(1\le j\le 50).
+\]
+List the $1\,800$ red fours and 960 blue fives in $H$ by increasing
+indices and store each under its last index. At every prefix, try
+excluding the next point and also try including it unless that would
+complete a stored set. Discard any child violating the prefix inequality.
+Reaching 21 selections suffices for success since all remaining entries
+can be zero. The checker visits $1\,439\,729$ branching nodes and finds
+no such prefix. The rotation argument proves completeness. A second
+search, using powers of 4 and extending increasing lists of selections,
+gives the same bound.
+
+Now let $B\subseteq F$ contain no monochromatic five. If $|B|\ge42$,
+a vertex of $B$ has at least 21 neighbors of one color in $B$. Translate
+it to zero and, if necessary, multiply by a nonsquare to make that color
+red. The 21 neighbors lie in $H$. They contain no red four, since it
+would extend through zero, and no blue five. This contradicts the bound
+of 20.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subgraphs}]
+Suppose a six-free set $W$ in $G$ contains both copies of $c$. Each
+remaining vertex meets exactly one of them in red. Partition the remaining
+vertices accordingly. Each part lies in a red neighborhood, hence in a
+copy of $P$. A red five in a part extends through its red neighbor over
+$c$, and a blue five extends through the opposite copy.
+Lemma~\ref{lem:local} gives
+\[
+ |W|\le 2+2\cdot41=84.
+\]
+Consequently a six-free set of size at least 91 projects injectively to
+$X$. Theorem~\ref{thm:rigidity} places it in a unique open red
+neighborhood. Each of the 204 neighborhoods is six-free of order 101.
+Neighborhoods centered over the same point are disjoint. Those
+centered over different points intersect in 50 vertices by row
+orthogonality. Counting their $k$-subsets gives $204\binom{101}{k}$
+for $91\le k\le101$.
+\end{proof}
+
+The open blue neighborhood of $(c,e)$ is $\{(c,-e)\}\cup N(c,-e)$.
+It contains a red six, since a red five in $N(c,-e)$ extends through $(c,-e)$.
+
+\paragraph{Shorter verification of the maximum.}
+To classify just the largest sets, one can omit the covering computation.
+Once the two-copy case is excluded, a set of at least 101 vertices
+projects onto $X$ with at most one point missing. A translation moves a
+missing finite point to 39. If infinity is missing, first invert and
+then translate. In either case the projection now contains $A$, as it
+also does if no point is missing. Lemma~\ref{lem:extension} suffices.
+
+\newpage
+\section{Stability under edge recoloring}\label{sec:changes}
+
+Choosing signs on all 102 points gives $2^{101}$ distinct colorings,
+since common reversal is the only redundancy. Theorem~\ref{thm:rigidity}
+rules out a six-free coloring among them. Even if we then change individual
+pairs, with no algebraic constraint on the result, eleven changes cannot
+suffice.
+
+\begin{corollary}\label{cor:changes}
+For every signing on $X$ and every set of at most eleven pairs, reversing
+the colors on those pairs leaves a monochromatic six.
+\end{corollary}
+
+\begin{proof}
+Suppose a set $E$ of at most eleven changes produces a six-free coloring.
+Fix any $v\in X$. For each pair in $E$, choose an endpoint different
+from $v$. Remove the selected endpoints and let $U_v$ be what remains.
+Then
+\[
+ v\in U_v,\qquad |U_v|\ge 102-|E|\ge 91,\qquad
+ E\cap\binom{U_v}{2}=\varnothing.
+\]
+On $U_v$ the original switching and the repaired coloring agree. By
+Theorem~\ref{thm:rigidity} the original signs on $U_v$ coincide with a
+signed row whose index lies outside $U_v$.
+
+Any two such sets intersect in at least $91+91-102=80$ points. Different
+signed rows agree on at most 50 nonzero entries, so the same signed row
+works for every $v$. Its index must lie outside the union of the $U_v$.
+Yet this union contains every point of $X$, a contradiction.
+\end{proof}
+
+\subsection*{Counting switchings by deletion distance}
+
+For a full signing $d$, let $\tau(d)$ be the minimum number of points whose
+deletion destroys every monochromatic six. For a signed row $(c,e)$ put
+\[
+ T(c,e)=\{c\}\cup\{i\in X\setminus\{c\}:d_i\ne eC_{ci}\}.
+\]
+Deleting $T(c,e)$ always works. Conversely, if a deletion set of size
+at most eleven works, Theorem~\ref{thm:rigidity} applies to its complement,
+so the deletion set contains some $T(c,e)$. By the same 80-point overlap
+argument, at most one signed row has $|T(c,e)|\le11$. Thus when
+$\tau(d)\le11$, there is a unique smallest deletion set, and every
+successful deletion set of size at most eleven contains it.
+
+\begin{corollary}\label{cor:distance}
+For $1\le j\le11$, exactly $204\binom{101}{j-1}$ signings up to common
+reversal have $\tau(d)=j$.
+\end{corollary}
+
+\begin{proof}
+Choose the row index $c$ in 102 ways. Normalize its sign $e$ to $+1$,
+choose the $j-1$ disagreements among the other 101 positions, and choose
+either sign at $c$. Uniqueness of the signed row within this distance gives
+$\tau(d)=j$ and prevents double counting.
+\end{proof}
+
+For $j=1$ the complement of a single point must agree exactly with its
+row. Either sign is possible at the omitted point. One makes every
+incident pair red and the other makes every incident pair blue. This
+accounts for the $2\cdot102=204$ switchings at distance one.
+
+\subsection*{Remark on extensions}
+
+Assume Proposition~7.4 of Freitas Ramos, Hulak and de Queiroz
+\cite{regular}. It excludes a six-free graph on at least 102 vertices
+containing an induced 94-point restriction of $P$. The same exclusion
+then holds for an induced 94-point restriction of $G$. Indeed, if the
+restriction is six-free, Theorem~\ref{thm:subgraphs} places it inside a
+copy of $P$. Only this remark uses the cited proposition.
+
+\newpage
+\section{A stronger bound near a signed row}\label{sec:stronger}
+
+\begin{proposition}\label{prop:stronger}
+Suppose $\tau(d)\le11$. After at most 22 individual edge changes to the
+switching given by $d$, the recolored graph still contains a monochromatic
+six. The same holds for any number of changes if each vertex is incident
+with at most two changed pairs.
+\end{proposition}
+
+\begin{proof}
+Use the unique signed row $(c,e)$ of \sectionref{sec:changes}. There
+are $\delta=\tau(d)-1\le10$ disagreements off $c$. The $101-\delta$
+agreeing points lie in a copy of $P$ and all meet $c$ in the same
+color $a=d_c e$. Suppose a successful repair changes $k$ pairs, of
+which $q$ meet $c$. Put $m=k-q$.
+
+Start with the full row copy of $P$ on $X\setminus\{c\}$. Remove the
+disagreements and every agreeing point whose pair to $c$ changes.
+Write $R$ for the removed set and $r=|R|\le\delta+q$. Every surviving
+five of color $a$ must contain a changed pair off $c$, or it completes
+a six with $c$. Before removal there are $36\,360$ such fives,
+$1\,800$ through each point and 144 through each pair of color $a$.
+The first two counts appear in Lemonidis \cite[Table~B.1]{lemonidis}.
+The checker enumerates the fives and verifies all three counts.
+Consequently
+\begin{equation}\label{eq:incidence}
+ 36\,360\le 1\,800(\delta+q)+144m.
+\end{equation}
+
+If each vertex meets at most two changes, then $q\le2$ and $2k\le2\cdot102$.
+Using $m=k-q$, the right side of \eqref{eq:incidence} is at most
+$36\,000$, a contradiction. Now suppose $k\le22$. For $q\le9$ the
+right side is at most $36\,072$. Thus $q\ge10$ and $m\le12$.
+
+Suppose $m\le10$. If $\delta>0$, fix a discrepancy $t$. Delete $c$
+and one endpoint of each change off $c$, avoiding $t$. The remaining
+pairs are unedited, so these at most eleven deletions destroy every
+original monochromatic six. Yet the deletion set omits $t$, contrary to
+\sectionref{sec:changes}. Hence $\delta=0$ and $r\le q$.
+If $m\in\{11,12\}$, then $q\le11$ and $r\le\delta+q\le21$.
+Thus $r\le22$, with equality possible only if $q=22$ and $m=0$.
+
+\smallskip
+\noindent\emph{Counting the surviving fives.}
+Let $E_R$ count the pairs of color $a$ in $R$. For a five meeting $R$
+in $j$ points we have
+\[
+ \mathbf{1}_{\{j>0\}}\le j-\frac25\binom j2\qquad(0\le j\le5).
+\]
+The right side is zero at $j=0$ and at least one for $1\le j\le5$.
+Summing over fives counts each removed point $1\,800$ times and each
+same-color pair 144 times. Thus the number $S$ of surviving fives
+satisfies
+\begin{equation}\label{eq:survival}
+ 36\,360-1\,800r+\frac{288}{5}E_R\le S\le144m.
+\end{equation}
+
+Identify the row copy with $P$ on $F$ by the isomorphism in
+\sectionref{sec:signings}, transporting $R$ by the same map. In these
+coordinates $B=a C_{FF}$ has off-diagonal entry $+1$ exactly on pairs
+of color $a$. Then $B\mathbf{1}=0$ and $B^2=101I-J$, where $J$ is the
+all-ones matrix. For $z=\mathbf{1}_R-(r/101)\mathbf{1}$, we have
+$Jz=0$ and $\|Bz\|^2=101\|z\|^2$. Cauchy--Schwarz gives
+\[
+ 4E_R-r(r-1)=z^{\mathsf T}Bz
+ \ge -\sqrt{101}\,\|z\|^2
+ =-\frac{r(101-r)}{\sqrt{101}}.
+\]
+Since $\sqrt{101}>10$, at $r=21$ we get
+$4E_R>420-168=252$. Thus $E_R>63$ and integrality gives $E_R\ge64$.
+Applying the same strict estimate at 20 and 22 and rounding the lower
+bound in \eqref{eq:survival} up to an integer gives
+\[
+ \begin{array}{crrr}
+ \toprule
+ r & 20 & 21 & 22\\
+ \midrule
+ \text{Lower bound on }E_R &55&64&73\\
+ \text{Lower bound on }S &3\,528&2\,247&965\\
+ \bottomrule
+ \end{array}
+\]
+For $r\le19$ the first two terms alone give $S\ge2\,160$. Thus for
+all $r\le21$ we have $S>1\,728\ge144m$. At $r=22$ at least
+$\lceil4824/5\rceil=965$ fives survive and $m=0$. Every case contradicts
+\eqref{eq:survival}.
+\end{proof}
+
+\newpage
+\section{Replaying the finite arguments}\label{sec:replay}
+
+Run \texttt{/bin/sh verify.sh} from the root of the
+\href{https://github.com/exgota/mathon-shearer-rigidity}{verification package}.
+It checks \texttt{SHA256SUMS} and the proof manifest, then runs Python
+and C++20 offline. Append \verb|--forward| for the second exhaustive
+cover check. No solver is required. Supplementary checks cover
+one-vertex extensions and counting identities.
+
+\subsection*{Checking the core a second way}
+
+The program \texttt{enumerate\_rigidity.cpp} implements
+Lemma~\ref{lem:extension}'s direct enumeration. A separate proof fixes the
+sign at infinity and uses 39 Boolean variables. The premises forbid the
+$8\,848$ bad patterns and exclude the 62 allowed rows. The checker tests
+each prohibition on all fifteen pairs and reconstructs the excluded rows.
+
+For each of the $14\,187$ derived clauses, assume all its literals false.
+Follow the listed earlier clauses in order. Each forces its sole unassigned
+literal until one has all literals false, a contradiction. This proves
+the clauses by induction, ending with the empty clause. It is sound to
+retain earlier clauses marked for deletion. Only the necessity of each
+local prohibition is needed. The checker separately verifies all $3\,906$
+one-point witnesses.
+
+\subsection*{Checking the cover by inverse images}
+
+For a certificate map $h$ in Lemma~\ref{lem:cover}, a finite $x\ne b$
+has $h^{-1}(x)=p+u/(x-b)$, while $h^{-1}(b)=\infty$ and
+$h^{-1}(\infty)=p$. These formulas reconstruct each block complement
+$X\setminus h(A)$ independently of the forward generator. The setwise
+stabilizer of $\{\infty,0,1\}$ in $\operatorname{PGL}(2,101)$ is the
+group $S_3$ of six maps taking $x$ to
+\[
+ x,\qquad 1-x,\qquad \frac1x,\qquad \frac1{1-x},\qquad
+ 1-\frac1x,\qquad 1-\frac1{1-x}.
+\]
+Composing the normalization of Lemma~\ref{lem:cover} with any of these
+maps gives another valid normalization. The list of $4\,096$ certificate
+maps need not be invariant under this action.
+
+Let $\ell(x)$ be the least integer representative among the six values.
+Of the eight remaining omissions, choose one minimizing $\ell$. Apply
+a map attaining that minimum $t$ to all eight. The group property gives
+$\ell(t)=t$ and $\ell(y)\ge t$ for every other image $y$, so $y>t$ by
+injectivity. This enumeration meets every orbit, possibly more than
+once. For each seven-point prefix the checker verifies that the union
+of the block complements containing that prefix covers every allowable
+last point. Undoing the normalization gives the required copy.
+
+\subsection*{Computational record}
+
+On an Apple M4 Mac mini, with one CPU thread per check, the original
+inverse pass took about 92 seconds for $40\,946\,790\,852$ tuples after
+symmetry reduction (107 seconds in the archived replay). The forward
+pass took 557 seconds for all $171\,200\,862\,756$ normalized tuples.
+The separate audit in \texttt{independent\_checks.py} took about
+10 seconds and sampled $8\,783$ deletion sets. Both exhaustive checks
+use the same $4\,096$ maps from this project.
+
+\subsection*{Authorship}
+
+@exgota directed the research. OpenAI Codex (\mbox{GPT-6.3 Astra})
+developed proofs, wrote code and drafted the text. \mbox{GPT-6.2 Sol}
+contributed the 22-change argument and a separate checker.
+\mbox{Claude Fable 5.2} checked Lemmas~\ref{lem:extension}
+and~\ref{lem:local} and sampled the cover in Lemma~\ref{lem:cover}.
+
+\newpage
+\section{Relation to earlier results}\label{sec:prior}
+
+\subsection*{The two endpoints}
+
+The doubling construction and the use of inversion are classical
+\cite{shearer,mathon,doubling}. Brouwer \cite{brouwer} describes the
+two copies of the field and the two points over infinity.
+
+Mouhib \cite[pp.~1--2]{mouhib} reports two SAT results. The Paley graph
+$P$ has only its original six-free switching up to common sign. The graph
+obtained from $P$ by adding an isolated vertex has no six-free switching.
+Switching that vertex makes it universal, giving our convention for $C$.
+The first result treats $U=F$. By transitivity, any missing point can
+be moved to infinity, so the result covers every 101-set. The second
+result treats $U=X$.
+
+\subsection*{Why the maximum alone follows}
+
+Suppose a six-free subset includes both copies of a point. As in
+\sectionref{sec:copies}, the other vertices split into two classes with
+no monochromatic five. The general bound $R(5,5)\le46$ of Angeltveit
+and McKay \cite[Theorem~1.1]{angeltveit} already gives at most
+$2+2\cdot45=92$ vertices. Thus every six-free set of size at least 93
+projects injectively.
+
+At size 101, move the unique missing point to infinity as in
+\sectionref{sec:signings}. Mouhib's uniqueness result then leaves the
+constant signing up to reversal. Undoing the map gives the two open red
+neighborhoods over the omitted point. There are 102 choices of this
+point. The full 102-point exclusion rules out larger sets. This derives
+the maximum and all 204 equality cases from prior results.
+Lemmas~\ref{lem:extension} and~\ref{lem:local} give a separate verification.
+
+\subsection*{What the smaller restrictions require}
+
+The endpoint calculation leaves open whether a six-free signing on fewer
+points extends. Theorem~\ref{thm:rigidity} proves that it does down to
+order 91 and specifies the only possible row. Lemma~\ref{lem:local}
+lowers the two-copy bound from 92 to 84, which matters at orders 91
+and 92. The rigidity result controls arbitrary edge changes in
+Corollary~\ref{cor:changes} and gives the stronger bound under the
+hypothesis of Proposition~\ref{prop:stronger}.
+
+Freitas Ramos, Hulak and de Queiroz \cite[Proposition~7.4]{regular}
+consider arbitrary hosts on at least 102 vertices containing a 94-point
+Paley restriction. The remark in \sectionref{sec:changes} applies their
+result to 94-vertex induced subgraphs of $G$.
+
+\subsection*{The case of 90 points}
+
+The number 91 comes from the covering in Lemma~\ref{lem:cover}.
+Lemma~\ref{lem:extension} already forces rigidity on a single projective
+image of $A$, which has only 40 points.
+
+For any 90-set $U$, the twelve missing rows give twelve six-free
+switchings up to reversal. They are distinct since two different signed
+rows agree at most 50 times off their zeros. There are no other six-free
+switchings if $U$ contains a projective image of $A$. Extending the
+covering argument to all 90-sets requires covering twelve omissions,
+leaving nine after normalization instead of eight.
+
+\paragraph{Open question.}
+Does any 90-set admit a thirteenth six-free switching up to reversal?
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

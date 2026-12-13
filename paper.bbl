@@ -1,0 +1,74 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Angeltveit and McKay(2026)]{angeltveit}
+Vigleik Angeltveit and Brendan~D. McKay.
+\newblock {$R(5,5) \leq 46$}.
+\newblock \emph{Journal of Graph Theory}, 112\penalty0 (3):\penalty0 198--208, 2026.
+\newblock \doi{10.1002/jgt.70029}.
+
+\bibitem[Brouwer(2000)]{brouwer}
+Andries~E. Brouwer.
+\newblock Locally {Paley} graphs.
+\newblock \emph{Designs, Codes and Cryptography}, 21:\penalty0 69--76, 2000.
+\newblock \doi{10.1023/A:1008327325509}.
+
+\bibitem[Freitas~Ramos et~al.(2026)Freitas~Ramos, Hulak, and de~Queiroz]{regular}
+Arthur Freitas~Ramos, David~Barros Hulak, and Ruy J. G.~B. de~Queiroz.
+\newblock Upper bounds for {Ramsey} numbers of regular induced subgraphs, with verified certificates, 2026.
+\newblock URL \url{https://hexagonmath.org/2612.00338v2}.
+\newblock Hexagon preprint 2612.00338v2, Dec. 3.
+
+\bibitem[Kalbfleisch(1966)]{kalbfleisch}
+J.~G. Kalbfleisch.
+\newblock \emph{Chromatic Graphs and {Ramsey}'s Theorem}.
+\newblock PhD thesis, University of Waterloo, January 1966.
+
+\bibitem[Lemonidis(2026)]{lemonidis}
+Oscar Lemonidis.
+\newblock {Ramsey} certificates and extremal configurations in residue-generated {Cayley} graphs, 2026.
+\newblock URL \url{https://doi.org/10.5281/zenodo.24690393}.
+\newblock MSc dissertation, University of Essex, Table B.1.
+
+\bibitem[Mathon(1987)]{mathon}
+Rudolf Mathon.
+\newblock Lower bounds for {Ramsey} numbers and association schemes.
+\newblock \emph{Journal of Combinatorial Theory, Series B}, 42\penalty0 (1):\penalty0 122--127, 1987.
+\newblock \doi{10.1016/0095-8956(87)90067-0}.
+
+\bibitem[Mouhib(2026)]{mouhib}
+Younes Mouhib.
+\newblock Graph switching, regular two-graphs, and {Godsil--McKay} obstructions in classical diagonal {Ramsey} theory, 2026.
+\newblock URL \url{https://doi.org/10.5281/zenodo.24861909}.
+\newblock Companion study, pp. 1--4, in ramsey-bounds-repo v1.0.3, Zenodo, Dec. 5.
+
+\bibitem[Radziszowski(2026)]{survey}
+Stanis{\l}aw~P. Radziszowski.
+\newblock Small {Ramsey} numbers.
+\newblock \emph{Electronic Journal of Combinatorics}, DS1, 2026.
+\newblock \doi{10.37236/21}.
+\newblock Revision 18, Table Ia and its references.
+
+\bibitem[Shearer(1986)]{shearer}
+James~B. Shearer.
+\newblock Lower bounds for small diagonal {Ramsey} numbers.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 42\penalty0 (2):\penalty0 302--304, 1986.
+\newblock \doi{10.1016/0097-3165(86)90102-0}.
+
+\bibitem[Xu et~al.(2004{\natexlab{a}})Xu, Xie, Exoo, and Radziszowski]{doubling}
+Xiaodong Xu, Zheng Xie, Geoffrey Exoo, and Stanis{\l}aw~P. Radziszowski.
+\newblock Constructive lower bounds on classical multicolor {Ramsey} numbers.
+\newblock \emph{Electronic Journal of Combinatorics}, 11\penalty0 (1):\penalty0 R35, 2004{\natexlab{a}}.
+\newblock \doi{10.37236/1788}.
+
+\bibitem[Xu et~al.(2004{\natexlab{b}})Xu, Xie, and Radziszowski]{induced}
+Xiaodong Xu, Zheng Xie, and Stanis{\l}aw~P. Radziszowski.
+\newblock A constructive approach for the lower bounds on the {Ramsey} numbers {$R(s,t)$}.
+\newblock \emph{Journal of Graph Theory}, 47:\penalty0 231--239, 2004{\natexlab{b}}.
+\newblock \doi{10.1002/jgt.20038}.
+
+\end{thebibliography}

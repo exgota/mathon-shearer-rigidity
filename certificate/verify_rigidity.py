@@ -51,6 +51,7 @@ def premises():
             require(len(signs) == 6 and monochromatic(signs), 'bad six-set')
         clauses[number] = frozenset(clause)
     require(not expected_rows and len(clauses) == int(header[3]), 'input size')
+    require(len(clauses) - len(outside) == 8848, 'unexpected forbidden pattern count')
     print('verified premises', len(clauses), 'including excluded rows', len(outside))
     return clauses
 
@@ -118,7 +119,9 @@ def verify_paley():
                 return 0
             return sum(count_extensions(vertices & neighborhoods[i], depth - 1) for i in vertices)
         require(count_extensions(set(range(101)), 6) == 0, 'finite six')
-        print('finite color', color, 'fives', count_extensions(set(range(101)), 5), 'sixes 0')
+        fives = count_extensions(set(range(101)), 5)
+        require(fives == 36360, 'unexpected number of monochromatic fives')
+        print('finite color', color, 'fives', fives, 'sixes 0')
     require(json.loads(read('paley_101.json')) == dict(n=101, red_edges=edges), 'finite bytes')
 
 

@@ -84,7 +84,7 @@ struct Search {
         return false;
     }
 
-    void run() {
+    bool run() {
         auto start = std::chrono::steady_clock::now();
         bool found = visit(0, 0, (Mask{1} << 50) - 1);
         std::cout << "target=" << target << " nodes=" << nodes << " found=" << found
@@ -93,6 +93,7 @@ struct Search {
         for (int i = 0; i < 50; ++i)
             if (solution >> i & 1) std::cout << ' ' << points[i];
         std::cout << std::endl;
+        return found;
     }
 };
 
@@ -100,6 +101,10 @@ int main(int argc, char** argv) {
     for (int index = 1; index < argc; ++index) {
         int target = std::stoi(argv[index]);
         require(1 <= target && target <= 50, "target out of range");
-        Search(target).run();
+        const bool found = Search(target).run();
+        if ((target == 20 && !found) || (target == 21 && found)) {
+            std::cerr << "unexpected neighborhood result at size " << target << '\n';
+            return 1;
+        }
     }
 }
